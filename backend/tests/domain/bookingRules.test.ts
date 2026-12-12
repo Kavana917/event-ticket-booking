@@ -27,3 +27,15 @@ describe("ticket count", () => {
     },
   );
 });
+
+describe("event start time", () => {
+  it.each([new Date("2026-06-01T12:00:00.000Z"), new Date("2026-05-31T12:00:00.000Z")])(
+    "rejects a booking when the event starts at or before now (%s)",
+    (startsAt) => {
+      expect(() => assertBookable({ ...event, startsAt } as typeof event, 1, now)).toThrow(
+        "Event has already started.",
+      );
+    },
+  );
+});
+
