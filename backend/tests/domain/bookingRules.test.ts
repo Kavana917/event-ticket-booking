@@ -7,6 +7,15 @@ const event = {
   seatsAvailable: 10,
 };
 
+describe("seats available", () => {
+  it("rejects a ticket count above the seats available and leaves them unchanged", () => {
+    expect(() => assertBookable(event, 11, now)).toThrow(
+      "Ticket count must not exceed the seats available.",
+    );
+    expect(event.seatsAvailable).toBe(10);
+  });
+});
+
 describe("ticket count", () => {
   it.each([undefined, 0, -1, 1.5])(
     "rejects %p and leaves the seats available unchanged",
