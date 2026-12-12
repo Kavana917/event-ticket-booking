@@ -2,11 +2,12 @@
   "name": "event-ticket-booking-api",
   "private": true,
   "scripts": {
-    "test": "jest --runInBand",
+    "test": "npm run migrate:test && jest --runInBand",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/src/index.js",
     "dev": "ts-node-dev --respawn src/index.ts",
     "migrate": "ts-node src/infrastructure/migrate.ts",
+    "migrate:test": "ts-node src/infrastructure/migrateTest.ts",
     "seed-admin": "ts-node src/infrastructure/seedAdmin.ts"
   },
   "devDependencies": {
